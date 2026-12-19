@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Ask a Question | Community Connect{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card p-4 p-md-5">
+        <h2 class="mb-1"><i class="bi bi-question-circle text-primary me-2"></i>Ask the Community</h2>
+        <p class="text-muted">Post your question to the discussion forum and get answers from members.</p>
+
+        <form method="post" action="{{ url_for('ask_question') }}"
+              enctype="multipart/form-data" novalidate>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Question Title</label>
+            <input type="text" name="title" class="form-control" minlength="8" required
+                   placeholder="e.g. How can our society start a weekend composting drive?"
+                   value="{{ form.get('title', '') }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Category</label>
+            <select name="category" class="form-select" required>
+              <option value="">Choose a category...</option>
+              {% for c in FORUM_CATEGORIES %}
+                <option value="{{ c }}" {% if form.get('category', '') == c %}selected{% endif %}>{{ c }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Your Question</label>
+            <textarea name="body" class="form-control" rows="6" minlength="15" required
+                      placeholder="Describe your question with enough detail so others can help.">{{ form.get('body', '') }}</textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">
+              <i class="bi bi-camera-video text-primary me-1"></i>Attach a Video (optional)
+            </label>
+            <input type="file" name="video" class="form-control" accept="video/*">
+            <div class="form-text">Show your doubt in action. Allowed: MP4, WebM, OGG, MOV, MKV &middot; up to 50 MB.</div>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary px-4"><i class="bi bi-send me-1"></i>Post Question</button>
+            <a href="{{ url_for('forum') }}" class="btn btn-outline-secondary px-4">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

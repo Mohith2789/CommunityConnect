@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}About Us | Community Connect{% endblock %}
+
+{% block content %}
+<section class="hero py-5">
+  <div class="container text-center">
+    <span class="hero-badge"><i class="bi bi-info-circle me-1"></i>About Community Connect</span>
+    <h1 class="mb-3">Neighbours helping neighbours</h1>
+    <p class="lead mx-auto">We make community service organised, visible and rewarding.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <span class="badge badge-cat mb-3"><i class="bi bi-bullseye me-1"></i>Our Mission</span>
+        <h2 class="mb-3">Connecting people who need help with people ready to give it</h2>
+        <p>
+          Community Connect is a simple web platform for neighbourhood-level volunteering.
+          Help seekers post activities such as community cleaning, food distribution,
+          event organisation and environmental drives. Volunteers browse these requests,
+          accept the ones they can join and mark them completed.
+        </p>
+        <p class="mb-4">
+          Beyond volunteering, our discussion forum lets members ask questions and exchange
+          knowledge on education, technology, business and general topics, so the community
+          grows in both action and understanding.
+        </p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a class="btn btn-primary px-4" href="{{ url_for('register') }}"><i class="bi bi-person-plus me-2"></i>Become a Member</a>
+          <a class="btn btn-outline-primary px-4" href="{{ url_for('help_requests') }}"><i class="bi bi-hand-thumbs-up me-2"></i>See Requests</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="card p-4 h-100 text-center">
+              <div class="icon-badge mx-auto mb-3"><i class="bi bi-arrow-repeat"></i></div>
+              <h6>Help Exchange</h6>
+              <p class="small mb-0">Post, accept and complete community help requests with full status tracking.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="card p-4 h-100 text-center">
+              <div class="icon-badge accent mx-auto mb-3"><i class="bi bi-chat-square-text"></i></div>
+              <h6>Discussion Forum</h6>
+              <p class="small mb-0">Ask questions and share answers across four topic categories.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="card p-4 h-100 text-center">
+              <div class="icon-badge green mx-auto mb-3"><i class="bi bi-star-half"></i></div>
+              <h6>Ratings &amp; Feedback</h6>
+              <p class="small mb-0">Participants rate completed activities with a 1&ndash;5 star system.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="card p-4 h-100 text-center">
+              <div class="icon-badge purple mx-auto mb-3"><i class="bi bi-shield-check"></i></div>
+              <h6>Secure Accounts</h6>
+              <p class="small mb-0">Hashed passwords, session management and role-based access.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white" id="contact">
+  <div class="container">
+    <h2 class="section-title text-center">Contact Us</h2>
+    <p class="section-sub text-center">Questions, ideas or partnership requests? Reach the Community Connect team.</p>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4">
+        <div class="card p-4 text-center h-100">
+          <div class="icon-badge mx-auto mb-3"><i class="bi bi-envelope-paper"></i></div>
+          <h6>Email</h6>
+          <p class="small mb-0">support@communityconnect.org<br>We reply within one working day.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-4 text-center h-100">
+          <div class="icon-badge accent mx-auto mb-3"><i class="bi bi-telephone"></i></div>
+          <h6>Phone</h6>
+          <p class="small mb-0">+91 98765 43210<br>Mon&ndash;Sat, 9 AM to 6 PM</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-4 text-center h-100">
+          <div class="icon-badge green mx-auto mb-3"><i class="bi bi-geo-alt"></i></div>
+          <h6>Visit Us</h6>
+          <p class="small mb-0">Community Centre, MG Road,<br>Kochi, Kerala 682016</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
